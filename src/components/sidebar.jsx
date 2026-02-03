@@ -39,7 +39,7 @@ export default function AppSidebar() {
 
   return (
     <aside
-      className={`${open ? 'w-72' : 'w-16'} lg:transition-all lg:duration-300 flex flex-col bg-white/50 ${
+      className={`${open ? 'w-64' : 'w-14'} lg:transition-all lg:duration-300 flex flex-col bg-white/50 ${
         open ? 'px-6' : 'px-2'
       } py-6 h-full overflow-y-auto border-r border-slate-100`}
     >

@@ -6,8 +6,11 @@ import {
   FileText,
   Truck,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const MedicineManagement = () => {
+  const navigate = useNavigate();
+
   const overviewStats = [
     { label: "Medicines", value: "320" },
     { label: "Low Stock", value: "18" },
@@ -23,6 +26,13 @@ const MedicineManagement = () => {
     { title: "Invoices", description: "View invoices", icon: FileText },
     { title: "Suppliers", description: "Manage suppliers", icon: Truck },
   ];
+
+  const handleQuickAccessClick = (title) => {
+    if (title === "Add Medicine") {
+      navigate("/add-medicine");
+    }
+    // Add other navigation logic here for other items if needed
+  };
 
   return (
     <div className="bg-[#EEF1FA] px-6 py-6 space-y-6 min-h-full">
@@ -76,6 +86,7 @@ const MedicineManagement = () => {
               <div
                 key={index}
                 className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition cursor-pointer border border-slate-100"
+                onClick={() => handleQuickAccessClick(item.title)}
               >
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600">
